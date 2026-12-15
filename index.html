@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Terminal | Control Panel</title><style>
+:root{--bg:#090817;--panel:#111027;--panel2:#201d3d;--line:#292641;--muted:#85839f;--text:#e8e7f4;--purple:#9b65bd;--cyan:#22bfd0;--green:#087e67;--red:#a8323b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Arial;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:10px 14px}button:hover{filter:brightness(1.2)}.app{display:flex;min-height:100vh}.side{width:270px;background:#0d0c1d;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;flex-shrink:0}.brand{font-size:21px;font-weight:800;padding:8px 9px 22px;letter-spacing:.2px}.brand span{color:#b77bd4}.server{border-block:1px solid var(--line);padding:18px 9px;margin-bottom:18px}.server b{display:block;font-size:16px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:#087d62;margin-right:9px}.ip{color:var(--muted);font-size:12px;margin:8px 0 14px}.actions{display:flex;gap:8px}.actions button{flex:1}.start{background:#075b4b}.restart{background:#272343}.stop{background:#74252e}.group{font-size:11px;color:#77758e;font-weight:800;letter-spacing:1px;margin:18px 9px 8px}.nav{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:0;color:#aaa8c1;padding:12px 10px}.nav.active{background:#211d3d;color:#fff;border-right:2px solid #b47bd0}.nav .ico{width:19px;text-align:center;color:#9691b6}.account{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 4px;color:#aaa8c1}.main{min-width:0;flex:1;padding:20px 30px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.toplinks{display:flex;gap:20px;color:#9c99b3;font-size:13px}.hamb{display:none}.pagehead{display:flex;align-items:center;gap:12px;color:#a7a4bd;font-size:19px;margin:8px 0 28px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px}.card h3{font-size:14px;color:#aaa7c1;font-weight:600;margin:0 0 15px}.big{font-size:26px;font-weight:700}.sub{font-size:12px;color:var(--muted);margin-top:6px}.wide{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{width:100%;background:#080817;color:#e7e5f4;border:1px solid var(--line);border-radius:8px;padding:13px;outline:none}.field:focus{border-color:var(--purple)}label{display:block;color:#aaa7c1;font-size:13px;margin:14px 0 8px}.primary{background:#593b70;border-color:#68477e}.danger{background:#712c35}.muted{color:var(--muted)}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:#88859e;font-weight:600}.table td{color:#c8c6d8}.filetools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.filetools .field{max-width:260px}.file{display:flex;align-items:center;gap:12px}.fileicon{font-size:19px}.term-layout{display:grid;grid-template-columns:260px 1fr;gap:15px;min-height:480px}.session-list{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.session-search{display:block;width:100%;margin-bottom:8px}.session{display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer}.session.sel{background:#252044;border-radius:8px}.terminal{background:#080811;border:1px solid #29263f;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-height:480px}.termbar{padding:12px 15px;background:#17152b;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.output{padding:14px;white-space:pre-wrap;overflow:auto;flex:1;color:#d4d2e3;font:13px/1.55 ui-monospace,monospace;min-height:300px}.cmdrow{display:flex;padding:12px;gap:8px;border-top:1px solid var(--line)}.cmdrow input{flex:1;background:#17152b;color:white;border:0;padding:12px;border-radius:7px;min-width:0}.empty{color:#77748d;text-align:center;padding:40px 10px}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.modalback.show{display:flex}.modal{width:min(420px,100%);background:#15132b;border:1px solid var(--line);border-radius:14px;padding:22px}.modal h2{font-size:18px;margin-top:0}.modal .field{margin-bottom:8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25213d;border:1px solid #51436e;padding:12px 18px;border-radius:9px;display:none;z-index:20}.small{font-size:12px}.pill{font-size:11px;color:#4fd6b1;background:#12352f;padding:4px 8px;border-radius:20px}.mobile-head{display:none}
+@media(max-width:850px){.side{width:225px}.main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.term-layout{grid-template-columns:1fr}.session-list{max-height:180px;overflow:auto}}
+@media(max-width:600px){.app{display:block}.side{position:fixed;z-index:8;left:-280px;top:0;bottom:0;width:260px;transition:.2s;box-shadow:10px 0 30px #0008}.side.open{left:0}.main{padding:14px 12px 30px}.mobile-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.hamb{display:inline-block}.top{display:none}.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.big{font-size:20px}.two{grid-template-columns:1fr}.term-layout{min-height:550px}.terminal{min-height:400px}.table th:nth-child(3),.table td:nth-child(3){display:none}.filetools .field{max-width:100%;flex:1}.wide{grid-column:1/-1}}
+.login-screen{position:fixed;inset:0;background:rgba(7,6,18,.98);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}.login-card{width:min(390px,100%);background:#15132b;border:1px solid #393052;border-radius:16px;padding:28px;box-shadow:0 20px 70px #0009}.login-logo{font-size:25px;font-weight:800;margin-bottom:8px}.login-logo span{color:#b77bd4}.login-error{color:#ff8088;min-height:20px;font-size:13px;margin-top:10px}.login-card button{width:100%;margin-top:14px}.logout-btn{margin-top:12px;width:100%;background:#291b2d;color:#e8c5d0}
+
+/* Cross-device page scrolling fix */
+html {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  touch-action: pan-y;
+}
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  align-items: stretch;
+}
+.main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+}
+.page.active {
+  overflow: visible;
+}
+@media (max-width: 600px) {
+  html, body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    touch-action: pan-y;
+  }
+  .app {
+    display: block;
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
+  .main {
+    display: block;
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible !important;
+    padding-bottom: max(48px, env(safe-area-inset-bottom));
+  }
+  .page, .page.active, .card {
+    overflow: visible;
+  }
+  .side {
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .session-list, .output, .terminal {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* Mobile file-manager and terminal controls */
+.file-table-wrap{width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.file-table-wrap .table{width:100%;min-width:620px}
+.ctrlc-btn{white-space:nowrap}
+@media(max-width:600px){
+  .filetools{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+  .filetools>button{flex:1 1 calc(33.333% - 8px);min-width:0;padding:11px 8px;font-size:13px}
+  .filetools .field{flex:1 1 100%;width:100%;max-width:none}
+  .file-table-wrap{overflow:visible}
+  .file-table-wrap .table{min-width:0;width:100%;table-layout:fixed}
+  .file-table-wrap .table thead{display:none}
+  .file-table-wrap .table tbody{display:block;width:100%}
+  .file-table-wrap .table tbody tr{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 8px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%}
+  .file-table-wrap .table tbody td{display:block!important;border:0;padding:6px 2px;min-width:0;overflow-wrap:anywhere}
+  .file-table-wrap .table tbody td:nth-child(1){grid-column:1;grid-row:1 / span 2;align-self:center}
+  .file-table-wrap .table tbody td:nth-child(2){grid-column:2;grid-row:1;font-weight:600}
+  .file-table-wrap .table tbody td:nth-child(3),.file-table-wrap .table tbody td:nth-child(4){display:none!important}
+  .file-table-wrap .table tbody td:nth-child(5){grid-column:2;grid-row:2;display:flex!important;flex-wrap:wrap;gap:6px}
+  .file-table-wrap .table tbody td:nth-child(5) button{padding:8px 10px;font-size:12px;min-width:38px}
+  .file-table-wrap input[type=checkbox]{width:20px;height:20px}
+  .cmdrow{display:flex;flex-wrap:wrap;gap:8px}
+  .cmdrow input{flex:1 1 100%;width:100%;min-width:0}
+  .cmdrow button{flex:1 1 calc(50% - 8px)}
+}
+
+</style></head><body>
+<div class="login-screen" id="loginScreen"><form class="login-card" onsubmit="loginSubmit(event)"><div class="login-logo">🚀 Terminal<span></span></div><h2>Welcome back</h2><p class="muted small">Enter your panel password to continue.</p><label for="loginPassword">Password</label><input class="field" id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required><div class="login-error" id="loginError"></div><button class="primary" id="loginButton" type="submit">Unlock Panel</button></form></div>
+<div class="app" id="panelApp" style="display:none">
+<aside class="side" id="sidebar"><div class="brand">🚀 Terminal<span></span></div>
+<div class="server"><b><i class="dot"></i>Terminal Local</b><div class="ip" id="serverip">127.0.0.1:8080</div><div class="actions"><button class="start" onclick="serverAction('start')">▷</button><button class="restart" onclick="serverAction('restart')">⟳</button><button class="stop" title="Uninstall panel pip packages" onclick="uninstallAllPip()">⊙</button></div></div>
+<div class="group">GENERAL</div>
+<button class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+<button class="nav" data-page="console"><span class="ico">›_</span>Console</button>
+<button class="nav" data-page="terminal"><span class="ico">⌘</span>Terminal</button>
+<button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+<button class="nav" data-page="activity"><span class="ico">◉</span>Activity</button>
+<div class="group">MANAGEMENT</div>
+<button class="nav" data-page="files"><span class="ico">▱</span>Files</button>
+<button class="nav" data-page="network"><span class="ico">◎</span>Network</button>
+<button class="nav" data-page="startup"><span class="ico">☷</span>Startup</button>
+<div class="account">🔵 &nbsp; Terminal Account<button class="logout-btn" onclick="logoutPanel()">⇥ &nbsp; Logout</button></div></aside>
+<main class="main"><div class="mobile-head"><button class="hamb" onclick="sidebar()">☰</button><b>🚀 Terminal</b><span class="pill">LOCAL</span></div>
+<div class="top"><span class="muted"> </span><div class="toplinks">◉ Local panel &nbsp;&nbsp; ◉ Help</div></div>
+<section class="page active" id="dashboard"><div class="pagehead">◉ &nbsp; Dashboard</div>
+<div class="grid"><div class="card"><h3>Server Status</h3><div class="big" style="color:#45d4a9">● Online</div><div class="sub">Local Python panel running</div></div><div class="card"><h3>Terminal Sessions</h3><div class="big" id="sessioncount">0</div><div class="sub">Saved in this browser session</div></div><div class="card"><h3>Python Version</h3><div class="big" id="pythonver">—</div><div class="sub" id="platform">Terminal environment</div></div><div class="card"><h3>Panel Address</h3><div class="big" style="font-size:18px">127.0.0.1:8080</div><div class="sub">Private localhost access</div></div><div class="card"><h3>Home Directory</h3><div class="sub" id="homepath" style="word-break:break-all">Loading…</div></div><div class="card"><h3>Runtime</h3><div class="big">Running</div><div class="sub">Refresh for current status</div></div><div class="card wide"><h3>Quick Actions</h3><div class="actions"><button class="primary" onclick="go('terminal')">＋ New Terminal</button><button onclick="go('files')">Open File Manager</button><button onclick="go('activity')">Activity Log</button></div></div></div></section>
+<section class="page" id="console"><div class="pagehead">›_ &nbsp; Console</div><div class="card"><h3>Panel Console</h3><p class="muted small">This page shows panel status. Use Terminal for interactive shell commands.</p><pre id="consoletext" class="output">Local panel is running.\nOpen Terminal to execute commands.</pre></div></section>
+<section class="page" id="terminal"><div class="pagehead">⌘ &nbsp; Terminal</div><div class="term-layout"><div class="session-list"><input class="field session-search" id="sessionSearch" type="search" placeholder="⌕ Search sessions..." autocomplete="off" oninput="renderSessions()"><button class="primary" style="width:100%;margin-top:10px" onclick="newSession()">＋ Create Session</button><div id="sessions"><div class="empty">No terminal sessions yet</div></div><p class="muted small">Each session has its own password and shell process.</p></div><div class="terminal"><div class="termbar"><b id="termname">Terminal</b><span class="pill" id="termstate">LOCKED</span></div><div class="output" id="output">Create a session or select one from the left.</div><form class="cmdrow" onsubmit="sendCommand(event)"><input id="command" autocomplete="off" placeholder="Type a command..." disabled><button class="primary" id="sendbtn" disabled>Send</button><button type="button" class="danger ctrlc-btn" id="ctrlcbtn" onclick="interruptSession()" disabled>CTRL+C</button></form></div></div></section>
+<section class="page" id="files"><div class="pagehead">▱ &nbsp; File Manager</div><div class="card"><div class="filetools"><button onclick="goParent()">↑</button><input class="field" id="filepath" value="/home/container" placeholder="/home/container"><button onclick="loadFiles()">Go</button><input class="field" id="fileSearch" placeholder="⌕ Search files" oninput="renderFiles()"><button onclick="makeFolder()">＋ Folder</button><button onclick="makeFile()">＋ File</button><button onclick="uploadFile()">↑ Upload</button><button onclick="zipSelected()">ZIP Selected</button></div><div class="file-table-wrap"><table class="table"><thead><tr><th><input type="checkbox" id="selectAll" onchange="toggleAll(this.checked)"></th><th>Name</th><th>Size</th><th>Modified</th><th>Actions</th></tr></thead><tbody id="fileRows"><tr><td colspan="5" class="empty">Loading files…</td></tr></tbody></table></div></div></section>
+<section class="page" id="settings"><div class="pagehead">⚙ &nbsp; Settings</div><div class="two"><div class="card"><h3>Panel Settings</h3><label>Panel Name</label><input class="field" value="Terminal Local Panel" disabled><label>Bind Address</label><input class="field" value="127.0.0.1 (localhost only)" disabled><label>Port</label><input class="field" value="8080" disabled><p class="muted small">Local-only binding protects your shell from network access.</p></div><div class="card"><h3>Environment</h3><label>Python</label><div class="sub" id="pyinfo">Loading…</div><label>Home Directory</label><div class="sub" id="homeinfo">Loading…</div><label>Dependencies</label><div class="sub">Python standard library only — no pip install required.</div></div></div></section>
+<section class="page" id="startup"><div class="pagehead">☷ &nbsp; Startup Settings</div><div class="card"><h3>Startup Command</h3><input class="field" value="python app.py" readonly><div class="two"><div><label>Python file</label><input class="field" value="app.py" readonly></div><div><label>Port</label><input class="field" value="8080" readonly></div></div><p class="muted small">Run <code>python app.py</code> from your Terminal project directory.</p></div></section>
+<section class="page" id="network"><div class="pagehead">◎ &nbsp; Network</div><div class="card"><h3>Local Network Information</h3><p>Host: <b>127.0.0.1</b></p><p>Port: <b>8080</b></p><p class="muted small">This application is deliberately restricted to localhost. It is not an internet-accessible VPS dashboard and does not control a Terminal server.</p></div></section>
+<section class="page" id="activity"><div class="pagehead">◉ &nbsp; Activity Log</div><div class="card"><table class="table"><thead><tr><th>Event</th><th>Time</th></tr></thead><tbody id="activityRows"></tbody></table></div></section>
+</main></div>
+<div class="modalback" id="modal"><div class="modal"><h2 id="modaltitle">Create terminal session</h2><div id="modalfields"></div><div class="actions" style="margin-top:16px"><button onclick="closeModal()">Cancel</button><button class="primary" id="modalok">Continue</button></div></div></div><div class="modalback" id="editmodal"><div class="modal" style="width:min(900px,100%)"><h2 id="editTitle">Edit file</h2><textarea id="editor" class="field" spellcheck="false" style="width:100%;min-height:55vh;resize:vertical;font:13px/1.5 ui-monospace,monospace"></textarea><div class="actions" style="margin-top:14px"><button onclick="closeEditor()">Cancel</button><button class="primary" onclick="saveEditor()">Save changes</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let activePage='dashboard',sessions=[],current=null,token=null,poll=null,files=[];
+async function api(url,opts={}){let r=await fetch(url,{...opts,credentials:'same-origin',headers:{'Content-Type':'application/json',...(opts.headers||{})}});let d=await r.json().catch(()=>({}));if(r.status===401){showLogin();throw Error('Login required')}if(!r.ok)throw Error(d.error||'Request failed');return d}
+function showLogin(){ $('panelApp').style.display='none';$('loginScreen').style.display='flex';if(poll)clearInterval(poll); }
+function hideLogin(){ $('loginScreen').style.display='none';$('panelApp').style.display='flex'; }
+async function loginSubmit(e){e.preventDefault();let b=$('loginButton');b.disabled=true;$('loginError').textContent='';try{let r=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('loginPassword').value})});let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Login failed');$('loginPassword').value='';hideLogin();await initializePanel()}catch(err){$('loginError').textContent=err.message;$('loginPassword').select()}finally{b.disabled=false}}
+async function logoutPanel(){try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'})}catch(e){}current=null;token=null;showLogin();$('loginPassword').value=''}
+async function initializePanel(){try{await api('/api/auth/check');hideLogin();status();refreshSessions();loadFiles();setInterval(status,10000)}catch(e){showLogin()}}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function sidebar(){$('sidebar').classList.toggle('open')}
+function go(page){activePage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('sidebar').classList.remove('open');if(page==='terminal')refreshSessions();if(page==='files')loadFiles();if(page==='activity')loadActivity()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
+async function status(){try{let d=await api('/api/status');$('pythonver').textContent=d.python;$('platform').textContent=d.platform;$('homepath').textContent=d.home;$('pyinfo').textContent=d.python;$('homeinfo').textContent=d.home;$('serverip').textContent=d.host+':'+d.port}catch(e){$('consoletext').textContent=e.message}}
+function modal(title,fields,callback){$('modaltitle').textContent=title;$('modalfields').innerHTML=fields;$('modal').classList.add('show');$('modalok').onclick=async()=>{try{await callback();closeModal()}catch(e){toast(e.message)}}}
+function closeModal(){$('modal').classList.remove('show')}
+async function newSession(){modal('Create terminal session',`<label>Session name</label><input class="field" id="mname" placeholder="e.g. bot1"><label>Session password (minimum 4 characters)</label><input class="field" id="mpass" type="password" placeholder="Set password">`,async()=>{let d=await api('/api/session/create',{method:'POST',body:JSON.stringify({name:$('mname').value,password:$('mpass').value})});await refreshSessions();await unlock(d.id,d.token,d.name);toast('Session created')})}
+async function refreshSessions(){try{sessions=await api('/api/sessions');$('sessioncount').textContent=sessions.length;renderSessions()}catch(e){}}
+function renderSessions(){const q=($('sessionSearch')?.value||'').trim().toLocaleLowerCase();const shown=sessions.filter(s=>String(s.name).toLocaleLowerCase().includes(q));$('sessions').innerHTML=shown.length?shown.map(s=>`<div class="session ${current===s.id?'sel':''}" onclick="askUnlock('${s.id}')"><span>▣ &nbsp;${esc(s.name)}</span><span class="muted">›</span></div>`).join(''):sessions.length?'<div class="empty">No matching sessions</div>':'<div class="empty">No terminal sessions yet</div>'}
+function askUnlock(id){let s=sessions.find(x=>x.id===id);modal('Unlock '+(s?.name||'session'),'<label>Session password</label><input class="field" id="mpass" type="password" placeholder="Enter password">',async()=>{let d=await api('/api/session/unlock',{method:'POST',body:JSON.stringify({id,password:$('mpass').value})});await unlock(d.id,d.token,d.name)})}
+async function unlock(id,tok,name){current=id;token=tok;$('termname').textContent=name;$('termstate').textContent='ONLINE';$('command').disabled=false;$('sendbtn').disabled=false;$('ctrlcbtn').disabled=false;$('output').textContent='';if(poll)clearInterval(poll);await refreshSessions();poll=setInterval(readOutput,450);await readOutput();$('command').focus()}
+async function readOutput(){if(!current||!token)return;try{let d=await api('/api/session/output?id='+encodeURIComponent(current)+'&token='+encodeURIComponent(token));if(d.output){let o=$('output');let clean=d.output
+.replace(/\\x1B\\][^\\x07]*(?:\\x07|\\x1B\\\\)/g,'')
+.replace(/\\x1B\\[[0-?]*[ -/]*[@-~]/g,'')
+.replace(/\\x1B[@-_]/g,'')
+.replace(/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]/g,'');
+o.textContent+=clean;o.scrollTop=o.scrollHeight}if(!d.running)$('termstate').textContent='STOPPED'}catch(e){}}
+async function sendCommand(e){e.preventDefault();let c=$('command').value;if(!c.trim())return;try{await api('/api/session/command',{method:'POST',body:JSON.stringify({id:current,token,command:c})});$('command').value='';await readOutput()}catch(e){toast(e.message)}}
+async function interruptSession(){if(!current||!token){toast('Unlock a terminal session first');return}try{let d=await api('/api/session/interrupt',{method:'POST',body:JSON.stringify({id:current,token})});toast(d.message||'CTRL+C sent');await readOutput()}catch(e){toast(e.message)}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadFiles(path){try{let d=await api('/api/files?path='+encodeURIComponent(path||$('filepath').value||'/home/container'));$('filepath').value=d.path;files=d.items;renderFiles()}catch(e){toast(e.message)}}
+function renderFiles(){let q=$('fileSearch').value.toLowerCase();let a=files.filter(x=>x.name.toLowerCase().includes(q));$('fileRows').innerHTML=a.map(x=>`<tr><td><input type="checkbox" class="filecheck" value="${esc(x.path)}"></td><td><span class="file"><span class="fileicon">${x.dir?'📁':'📄'}</span><span>${esc(x.name)}</span></span></td><td>${x.dir?'—':size(x.size)}</td><td>${x.modified}</td><td>${x.dir?`<button onclick="loadFiles('${esc(x.path).replace(/'/g,"\\'")}')">Open</button>`:`<button onclick="downloadFile('${encodeURIComponent(x.path)}')">↓</button> ${x.name.toLowerCase().endsWith('.zip')?`<button onclick="unzipFile('${encodeURIComponent(x.path)}')">Unzip</button>`:`<button onclick="editFile('${encodeURIComponent(x.path)}')">Edit</button>`}`} <button onclick="renameFile('${encodeURIComponent(x.path)}','${esc(x.name)}')">✎</button> <button class="danger" onclick="deleteFile('${encodeURIComponent(x.path)}')">×</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Folder is empty</td></tr>';$('selectAll').checked=false}
+function toggleAll(v){document.querySelectorAll('.filecheck').forEach(x=>x.checked=v)}
+function selectedPaths(){return [...document.querySelectorAll('.filecheck:checked')].map(x=>x.value)}
+let editingPath='';
+function closeEditor(){$('editmodal').classList.remove('show')}
+async function editFile(p){try{let d=await api('/api/files/read?path='+p);editingPath=d.path;$('editTitle').textContent='Edit: '+d.name;$('editor').value=d.content;$('editmodal').classList.add('show')}catch(e){toast(e.message)}}
+async function saveEditor(){try{await api('/api/files/save',{method:'POST',body:JSON.stringify({path:editingPath,content:$('editor').value})});closeEditor();loadFiles();toast('File saved')}catch(e){toast(e.message)}}
+async function makeFile(){modal('Create file','<label>File name</label><input class="field" id="mname" placeholder="main.py">',async()=>{await api('/api/files/create',{method:'POST',body:JSON.stringify({path:$('filepath').value,name:$('mname').value})});loadFiles();toast('File created')})}
+async function zipSelected(){let paths=selectedPaths();if(!paths.length){toast('Select files or folders first');return}modal('Create ZIP archive',`<label>ZIP file name</label><input class="field" id="mname" value="archive.zip" placeholder="my-files.zip"><p class="muted small">${paths.length} item(s) selected. Archive will be saved in this folder.</p>`,async()=>{await api('/api/files/zip',{method:'POST',body:JSON.stringify({folder:$('filepath').value,name:$('mname').value,paths})});loadFiles();toast('ZIP created')})}
+async function unzipFile(p){modal('Extract ZIP','<p class="muted">Extract this archive into the current folder?</p>',async()=>{await api('/api/files/unzip',{method:'POST',body:JSON.stringify({path:decodeURIComponent(p),destination:$('filepath').value})});loadFiles();toast('ZIP extracted')})}
+function size(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB'}
+function goParent(){let p=$('filepath').value;if(p==='/home/container')return;let next=p.split('/').slice(0,-1).join('/')||'/home/container';if(next.length<'/home/container'.length)next='/home/container';loadFiles(next)}
+async function makeFolder(){modal('Create folder','<label>Folder name</label><input class="field" id="mname" placeholder="new-folder">',async()=>{await api('/api/files/mkdir',{method:'POST',body:JSON.stringify({path:$('filepath').value,name:$('mname').value})});loadFiles()})}
+async function renameFile(p,n){modal('Rename item',`<label>New name</label><input class="field" id="mname" value="${esc(n)}">`,async()=>{await api('/api/files/rename',{method:'POST',body:JSON.stringify({path:decodeURIComponent(p),name:$('mname').value})});loadFiles()})}
+async function deleteFile(p){if(!confirm('Delete this file/folder permanently?'))return;try{await api('/api/files/delete',{method:'POST',body:JSON.stringify({path:decodeURIComponent(p)})});loadFiles()}catch(e){toast(e.message)}}
+function downloadFile(p){location.href='/api/download?path='+p}
+function uploadFile(){let f=document.createElement('input');f.type='file';f.onchange=async()=>{let file=f.files[0];if(!file)return;let data=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});try{await api('/api/files/upload',{method:'POST',body:JSON.stringify({path:$('filepath').value,name:file.name,data})});loadFiles();toast('Uploaded')}catch(e){toast(e.message)}};f.click()}
+async function loadActivity(){let a=await api('/api/activity');$('activityRows').innerHTML=a.map(x=>`<tr><td>${esc(x.event)}</td><td>${x.time}</td></tr>`).join('')||'<tr><td colspan="2" class="empty">No activity yet</td></tr>'}
+async function serverAction(action){try{let d=await api('/api/server/action',{method:'POST',body:JSON.stringify({action})});toast(d.message)}catch(e){toast(e.message)}}
+async function uninstallAllPip(){if(!confirm('Uninstall all Python packages installed in this panel package directory? This does NOT remove Terminal/system Python packages, but projects depending on these packages may stop working.'))return;try{const d=await api('/api/pip/uninstall-all',{method:'POST',body:'{}'});toast(d.message||'Panel pip packages removed');}catch(e){toast(e.message)}}
+initializePanel();
+</script></body></html>
